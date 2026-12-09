@@ -61,16 +61,22 @@ Your 21 requirements are consolidated into 14 skills (overlaps merged to save to
 | Architecture awareness · Knowledge graph | `architecture-map` (+ `scan-repo.ps1`) | core |
 | Find and remember existing code for reuse · Reuse past changes | `code-reuse` | core |
 | Clean and optimal code · Code optimization | `clean-code` | core |
-| Testing expert | `testing-expert` | core |
+| Testing expert: unit, integration, API, UI, end-to-end, regression, performance, security | `testing-expert` (+ `references/api-ui-e2e.md`, `thorough-tests.md`) | core |
 | Documentation | `documentation` | core |
 | Git / Team Foundation | `git-tfs` | core |
 | Use less tokens | `token-economy` | core |
 | No token waste while background tasks, scripts or subagents run | `background-usage` (+ `background-usage.ps1` audit) | core |
 | Continue a task on another login, device or by a teammate | `handoff` | core |
 | Find anything fast, remember search paths | `find` (+ `search-roots.ps1`: roots map and greppable folder index) | core |
+| Brainstorm to the best solution: requirement, memory, options, calculations, past and forecast scenarios, recommendation | `brainstorm` | core |
+| Lasting, optimal decisions: 5W1H understanding, graded evidence and past learnings, risk register, forecast, self-assessment loop | `decision` | core |
+| Debugging: reproduce, stack traces, root cause, failing test first, regression check | `debugging` | core |
+| Technical research: libraries, version compatibility, docs, GitHub, security advisories, checked sources | `tech-research` | core |
 | Learning and improving | `learning-loop` | core |
 | C# expert | `csharp-expert` | dotnet |
 | DB/SQL expert | `sql-expert` | dotnet |
+| Packages and upgrades: NuGet/npm, conflicts, vulnerable packages, .NET Framework to .NET migration | `dependency-upgrade` | dotnet |
+| Logging, tracing, metrics, health checks, retries, timeouts, idempotency, audit and retention | `observability` | dotnet |
 | UI/UX expert · Visualization and mockup | `ui-ux-expert` | ui |
 | (Razor views, JavaScript/jQuery, popups) | `web-frontend-expert` | ui |
 | Definitions, references, diagnostics via language servers (C#, JS/TS, CSS, HTML, Razor markup) | `code-intel` (+ `.lsp.json`; setup in the skill) | lsp (opt-in) |

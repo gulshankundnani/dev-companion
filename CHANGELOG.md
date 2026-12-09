@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.21.0 marketplace / 1.18.0 core - 2026-12-09
+- New `decision` skill: understand the topic (what, why, which, how, who, when), past learnings and graded evidence (proven, supported, assumed) via tech-research, deep-research and analyst, weighted options with durability, risk register, forecast (horizons, scenarios, pre-mortem, sensitivity, reversibility), and a self-assessment loop of 9 checks (real need, evidence, steelman, biases, risks, robustness, lasting, people, simplest) for up to 3 rounds, ending in a decision record with confidence and a review date. `brainstorm` hands high-stakes choices to it.
+- Router: "decide", "should we choose/move/switch...", "choose between", "risk assessment" load `decision`. Prompts about building skills, plugins or hooks no longer trigger topic skills (debugging, research, brainstorm, find, decision, analyst). 44 router cases pass.
+- Behaviour-tested all new skills with read-only headless runs in MCampusMVC (brainstorm, debugging, tech-research, dependency-upgrade, observability, testing-expert API/UI/E2E, decision): each loaded the right skill and gave codebase-specific answers, at $0.14-0.36 a run. Fixes from the tests:
+  - Router: null-reference, "500" and "yellow screen" errors load `debugging`. Process skills (debugging, decision, tech-research) rank before domain experts within the 2-skill limit.
+  - `decision`: always search project memory, docs and code before deciding, and always show graded evidence, top risks, the runner-up and the self-check line, even on a quick pass. Schema, multi-tenant, money and security choices get the full pass.
+  - `tech-research` and `dependency-upgrade`: licence, advisory and support facts must be looked up live (WebSearch/WebFetch) and cited. The research report has a check before writing. Unchecked packages are labelled "suspected".
+
+## 1.20.0 marketplace / 1.17.0 core / 1.5.0 dotnet - 2026-12-09
+- New `debugging` (core): symptom, reproduce, read stack traces/logs/browser/SQL cheaply, isolate (hypotheses, bisect), root cause, failing test first, regression check, record.
+- New `tech-research` (core): framed question, sources by trust (official docs, repos, registries, advisories), efficient fetching, verification with versions and dates, short report with sources.
+- New `dependency-upgrade` (dotnet): NuGet/npm inventory, adding and updating packages, conflicts and binding redirects, vulnerable packages, .NET Framework to .NET and front-end library migrations, staged with rollback.
+- New `observability` (dotnet): structured logging, tracing, metrics, health checks, timeouts, retries, idempotency, circuit breakers, batch checkpoints, audit trails, provenance and retention.
+- `testing-expert`: `references/api-ui-e2e.md` for API, UI, end-to-end, regression and performance testing.
+- Router: bugs/errors load `debugging` and research questions load `tech-research`, even as questions; upgrades, logging/resilience and e2e/load/regression prompts routed. 38 router cases pass.
+
+## 1.19.0 marketplace / 1.16.0 core - 2026-12-09
+- New `brainstorm` skill: understand the requirement, gather project knowledge and past decisions, generate 5-8 options, combine and calculate (weighted scoring), learn from past scenarios and forecast (pre-mortem, sensitivity), then recommend one with first steps; the agreed decision goes to `decisions.md`. Router: "brainstorm", "ideas for", "options for", "how could we", "what's the best way" load it, even as questions. 31 router cases pass.
+
 ## 1.18.0 marketplace / 1.15.0 core / 1.1.0 lsp - 2026-11-17
 - companion-lsp: `servers/razor-bridge.js` serves `.cs` and `.cshtml`/`.vbhtml` in one server. `.cs` passes straight to csharp-ls. In views, definition, hover, references and call hierarchy resolve C# names through workspace symbols (narrowed by qualifier and `@model`), and references add view call sites by text match (candidates, capped at 5,000). Markup requests go to the HTML server. Needs `node` on PATH.
 - token-economy: "Starting package" section. Nothing is remembered between calls; the system prompt, tools, skills and CLAUDE.md are re-sent (cached) every call. Fewer calls, a warm cache, and unused connectors and plugins turned off are what shrink it. Router sends "starting package", "system prompt", "CLAUDE.md", "save tokens" prompts to token-economy.

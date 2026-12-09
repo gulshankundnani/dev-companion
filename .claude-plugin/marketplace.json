@@ -6,21 +6,21 @@
     "name": "Gulshan Kundnani"
   },
   "metadata": {
-    "version": "1.18.0"
+    "version": "1.21.0"
   },
   "plugins": [
     {
       "name": "companion-core",
       "source": "./plugins/companion-core",
       "description": "Core workflow: preflight checklist, project memory, architecture map / knowledge graph, code reuse, clean code, testing, documentation, Git/TFS, token economy, learning loop.",
-      "version": "1.15.0",
+      "version": "1.18.0",
       "category": "development"
     },
     {
       "name": "companion-dotnet",
       "source": "./plugins/companion-dotnet",
       "description": "C# / .NET and DB / SQL (SQL Server first) expert skills.",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "category": "development"
     },
     {

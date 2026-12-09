@@ -28,3 +28,19 @@ companion-core:git-tfs|commit the plugin changes and push the branch
 companion-core:testing-expert|write unit tests for the fine calculation service
 -|This session is being continued from a previous conversation that ran out of context. Fix the controller and the sql query.
 companion-core:token-economy|Every call re-reads a starting package of about 88k tokens, add it in your skill
+companion-core:brainstorm|brainstorm options for fee reminder notifications to parents
+companion-core:brainstorm|what's the best way to archive old attendance data?
+companion-core:brainstorm|how could we reduce the report generation time for large schools
+companion-core:debugging|getting NullReferenceException on the fee receipt page after saving
+companion-core:debugging companion-analytics:analyst|why does the attendance report show a wrong total for class 5?
+companion-core:tech-research|which library should we use for excel export in .net framework 4.8?
+companion-dotnet:dependency-upgrade companion-dotnet:csharp-expert|upgrade Newtonsoft.Json nuget package across the solution
+companion-dotnet:dependency-upgrade companion-dotnet:csharp-expert|plan the migration from asp.net mvc 5 to asp.net core
+companion-dotnet:observability|add retry and timeout to the sms gateway call
+companion-core:testing-expert|write end-to-end tests for the fee collection flow
+companion-core:decision|should we move the fee module to a separate service or keep it in the monolith?
+companion-core:decision companion-dotnet:sql-expert|we need to decide between sql server temporal tables and an audit table
+-|Skills to understand the topic followed by deep research and proven facts and past learnings, self assessment until decision
+-|Add a skill for brainstorming on the topic and debugging errors
+companion-core:debugging companion-analytics:analyst|Users get 'Object reference not set to an instance of an object' when printing a fee receipt. Find the root cause candidates in the code.
+companion-core:decision companion-dotnet:sql-expert|Should we move audit logging to SQL Server temporal tables or keep a separate audit table? Decide.

@@ -57,14 +57,35 @@ fi
 # Locating things also counts even as a question ("where is the fee receipt view?")
 finding=0
 has '(\bwhere (is|are|do|does)\b|\blocate\b|which (file|folder|view|controller|table|proc)|\bfind (the |all |where |which )?(files?|folders?|class|method|function|view|controller|proc|table|usages?|references?|callers?)\b|search (for|the code|the project))' && finding=1
-[ "$question" -eq 1 ] && [ "$analysis" -eq 0 ] && [ "$finding" -eq 0 ] && exit 0
-# Requests about skills, plugins or hooks name domains in passing ("analyse CSV, JSON, SQL results"):
-# they get no domain expert
+# Brainstorming is often phrased as a question ("what's the best way to ...?")
+brainstorm=0
+has "(brainstorm|\bideas? (for|on|to)\b|\boptions (for|to)\b|how (could|might|can) we\b|what.?s the best way|best (approach|solution|option) (for|to)|think (it |this )?through)" && brainstorm=1
+# Bugs and research are often asked as questions ("why do I get a NullReferenceException?")
+debug=0
+has "(\bbugs?\b|exception|stack ?trace|\berrors?\b|object reference|null ?reference|not set to an instance|\b500\b|yellow screen|crash|not working|(doesn|isn|won).?t work|\bfails?\b|\bfailing\b|broken|wrong (output|result|value|total|amount)|\bdebug)" && debug=1
+research=0
+has '(\bresearch\b|which (library|package|framework|tool)|compatib|compare (frameworks|libraries|packages|tools)|alternatives? (to|for)|how do others)' && research=1
+decision=0
+has '(\bdecide\b|\bdecision\b|should (we|i) (go|choose|pick|move|switch|build|buy|adopt)|choose between|which (one )?is better|long.?term (option|solution|choice)|risk assessment)' && decision=1
+topic=$((analysis + finding + brainstorm + debug + research + decision))
+[ "$question" -eq 1 ] && [ "$topic" -eq 0 ] && exit 0
+# Requests about skills, plugins or hooks name domains and topics in passing ("a skill to debug
+# and research ..."): they are about building the skill, so they get no expert or topic skill
+meta=0
+has '(\bskills?\b|\bplugins?\b|\bhooks?\b|\brouter\b)' && meta=1
+[ "$meta" -eq 1 ] && { analysis=0; finding=0; brainstorm=0; debug=0; research=0; decision=0; }
 experts=1
-{ [ "$question" -eq 1 ] || has '(\bskills?\b|\bplugins?\b|\bhooks?\b|\brouter\b)'; } && experts=0
+{ [ "$question" -eq 1 ] || [ "$meta" -eq 1 ]; } && experts=0
+
+# Process skills first: they set how the whole task is done, and a domain expert fills the second slot
+[ "$debug" -eq 1 ] && need companion-core:debugging
+[ "$decision" -eq 1 ] && need companion-core:decision
+[ "$research" -eq 1 ] && need companion-core:tech-research
 
 # Domain experts
 if [ "$experts" -eq 1 ]; then
+# Upgrades first: "migration" in them would otherwise route to sql-expert
+has '(\bupgrad|\bnuget\b|\bnpm (install|update|audit)|packages?\.config|package (update|install|conflict|version)|binding redirect|(vulnerable|outdated|deprecated) packages?|migrat[a-z]* (to|from) (\.net|asp\.net|net ?[0-9]|core)|could not load file or assembly)' && need companion-dotnet:dependency-upgrade
 has '(\.cs\b|c#|csharp|\.net\b|dotnet|asp\.net|entity framework|\bef( core)?\b|linq|nuget|\bwpf\b|winforms|\.csproj|controller|viewmodel)' && need companion-dotnet:csharp-expert
 # SQL: only unambiguous database terms. Bare "index", "table", "column", "query" also mean
 # Index.cshtml, HTML tables, grid columns and LINQ, so they need a database word next to them.
@@ -74,14 +95,16 @@ has '((write|fix|optimi[sz]e|tune|debug|review|change|update|correct)\b[^.]{0,30
 has '(\.cshtml|razor|partial view|\.js\b|javascript|jquery|\bajax\b|popup|pop-up|modal|dialog|bootstrap|\bdom\b|z-index)' && need companion-ui:web-frontend-expert
 has '(\bui\b|\bux\b|mockup|wireframe|prototype|\blayout|\bcss\b|accessib|usability|look and feel|redesign)' && need companion-ui:ui-ux-expert
 has '(\bslow\b|performance|optimi[sz]|clean ?up|clean code|code quality|simplif|readab|maintainab)' && need companion-core:clean-code
+has '(\blogging\b|\blogger\b|\btracing\b|metrics|health ?checks?|\bretr(y|ies)\b|timeouts?\b|circuit breaker|resilien|idempoten|audit (log|trail)|retention|provenance|serilog|nlog|log4net|opentelemetry|application insights|\bpolly\b)' && need companion-dotnet:observability
 fi
 # After the domain experts: on a change request they keep priority within the 2-skill limit
 [ "$finding" -eq 1 ] && need companion-core:find
+[ "$brainstorm" -eq 1 ] && need companion-core:brainstorm
 [ "$analysis" -eq 1 ] && need companion-analytics:analyst
 
 # Specialists for explicit actions
 [ "$question" -eq 1 ] || {
-has '(\btests?\b|testing|security|vulnerab|owasp|\bxss\b|csrf|injection|brute.?force|penetration|\bidor\b|unit test|coverage|xunit|nunit|mstest|jest|playwright)' && need companion-core:testing-expert
+has '(\btests?\b|testing|security|vulnerab|owasp|\bxss\b|csrf|injection|brute.?force|penetration|\bidor\b|unit test|coverage|xunit|nunit|mstest|jest|playwright|e2e|end.to.end|load test|regression)' && need companion-core:testing-expert
 has '(\bcommit|\bbranch|pull request|\bpr\b|\bmerge\b|shelve|check ?in|\btfs\b|tfvc)' && need companion-core:git-tfs
 has '(readme|release notes|document(ation)?\b)' && need companion-core:documentation
 has '(remember (that|this)|from now on|initiali[sz]e (project )?memory)' && need companion-core:project-memory

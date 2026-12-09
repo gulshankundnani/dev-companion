@@ -1,6 +1,6 @@
 ---
 name: testing-expert
-description: Testing: prove suggested code before editing, edge cases, validation and security tests (XSS, CSRF, injection, brute force, access control, pooling, sniffing), tests in the project's framework, faithful reporting. Use when testing, fixing a bug test-first, or asked about tests or security.
+description: Testing: prove suggested code before editing, edge cases, validation and security tests (XSS, CSRF, injection, brute force, access control, pooling, sniffing), API, UI, end-to-end, regression and performance tests in the project's framework, faithful reporting. Use when testing, fixing a bug test-first, or asked about tests or security.
 ---
 
 # Testing expert
@@ -26,6 +26,9 @@ Prove suggested code works before it touches the real files. Work in the scratch
 
 ## Thorough, not just happy path
 For every change test: happy path, edge and invalid inputs, error paths. When the change touches user input, login/session, data access, HTML output, files or external calls, also run the security tests that apply - brute force, validation bypass, access control/IDOR, SQL and other injection, XSS, CSRF, sniffing (network, MIME, SQL parameter), connection/HTTP pooling, OWASP misconfig and vulnerable packages. Playbook with payloads and pass criteria: `references/thorough-tests.md` (read when such a change is tested). Security tests only on local/dev environments of the user's own app.
+
+## API, UI, end-to-end, regression and performance
+Read `references/api-ui-e2e.md` when testing endpoints, pages or popups, full user journeys or speed and load.
 
 ## Writing tests
 - Name: `Method_Scenario_ExpectedResult` (or the project's existing convention).
